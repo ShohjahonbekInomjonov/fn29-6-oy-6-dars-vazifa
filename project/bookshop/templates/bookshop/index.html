@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+  <div class="d-flex justify-content-between mt-5 mb-5">
+    <div class="col-3">
+      <div class="list-group list-group-light">
+        {% for genre in genres %}
+        <a
+          href="{% url 'by_genre' genre.pk %}"
+          class="list-group-item list-group-item-action px-3 border-0"
+          >{{ genre.name }}</a
+        >
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for book in books %}
+      <div class="col">
+        <div class="card h-100">
+          {% if book.picture %}
+          <a href="{% url 'book_detail' book.pk %}">
+            <img
+              src="{{ book.picture.url }}"
+              class="card-img-top"
+              alt="images"
+            />
+          </a>
+
+          {% else %}
+          <a href="{% url 'book_detail' book.pk %}">
+            <img
+              src="https://nftcalendar.io/storage/uploads/2022/02/21/image-not-found_0221202211372462137974b6c1a.png"
+              class="card-img-top"
+              alt="image"
+            />
+          </a>
+
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ book.title }}</h5>
+
+            <a href="{% url 'author_detail' book.author.pk %}">
+              <h5 class="card-title">{{ book.author.fullname }}</h5>
+            </a>
+
+            <p class="card-text">{{ book.year }}-yil</p>
+            <p class="card-text">{{ book.price }} so'm</p>
+            <p class="card-text">{{ book.genre.name }}</p>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock main %}

@@ -1,0 +1,1 @@
+// alert("Siz shuni tasdiqlaysizmi?")

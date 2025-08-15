@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+        rel="stylesheet"
+    />
+    <!-- MDB -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.min.css"
+        rel="stylesheet"
+    />
+    <title>{{ title }}</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="d-flex justify-content-center mt-5 mb-5">
+                <div class="col-7">
+                    <div>
+                        <div class="card h-100">
+                            {% if book.picture %}
+                                <img src="{{ book.picture.url }}" class="card-img-top" alt="images"/>
+                            {% else %}
+                                <img src="https://nftcalendar.io/storage/uploads/2022/02/21/image-not-found_0221202211372462137974b6c1a.png" class="card-img-top" alt="image"/>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ book.title }}</h5>
+                                <a href="{% url 'author_detail' book.author.pk %}">
+                                    <h5 class="card-title">{{ book.author.fullname }}</h5>
+                                </a>
+                                <p class="card-text">{{ book.year }}-yil</p>
+                                <p class="card-text">{{ book.price }} so'm</p>
+                                <p class="card-text">{{ book.genre.name }}</p>
+                            </div>
+                            <a href="{% url 'index' %}" style="align-self: center; justify-content: center;">
+                                <button style="border-radius: 8px; background-color: springgreen; margin-bottom: 8px; border: none; width: 100px;">Ortga</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- MDB -->
+    <script
+        type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.umd.min.js"
+    ></script>
+</body>
+</html>
